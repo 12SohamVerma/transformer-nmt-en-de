@@ -186,7 +186,6 @@ section[data-testid="stSidebar"] .block-container, [data-testid="stSidebarUserCo
   background: radial-gradient(1200px 300px at 85% 0%, #ede9fe 0%, transparent 60%),
               linear-gradient(120deg, #f8faff 0%, #eef2ff 55%, #f3e8ff 100%);
   border: 1px solid #e7e9fb;}
-.eyebrow {color: var(--indigo); font-weight: 700; font-size: .78rem; letter-spacing: .05em; margin: 0 0 .7rem;}
 .hero h1 {font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.07; font-weight: 800; color: var(--ink);
   margin: 0; padding: 0; letter-spacing: -.02em;}
 .hero h1 .grad {background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;}
@@ -226,11 +225,12 @@ section[data-testid="stSidebar"] .block-container, [data-testid="stSidebarUserCo
 .pill.bad {background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca;}
 
 .grid {display: grid; gap: 1rem;}
+.cols-2 {grid-template-columns: repeat(2, minmax(0, 1fr));}
 .cols-3 {grid-template-columns: repeat(3, minmax(0, 1fr));}
 .cols-5 {grid-template-columns: repeat(5, minmax(0, 1fr));}
 @media (max-width: 1000px) {.cols-5 {grid-template-columns: repeat(3, minmax(0, 1fr));}}
 @media (max-width: 700px) {.cols-3, .cols-5 {grid-template-columns: repeat(2, minmax(0, 1fr));}}
-@media (max-width: 460px) {.cols-3 {grid-template-columns: 1fr;}}
+@media (max-width: 460px) {.cols-2, .cols-3 {grid-template-columns: 1fr;}}
 
 .card {background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);}
 .icard {display: flex; align-items: center; gap: 1.1rem; padding: 1rem 1.2rem;}
@@ -698,7 +698,6 @@ render(f"""
 # --------------------------------------------------------------------------
 render(f"""
 <div class="hero">
-  <p class="eyebrow">COMPUTATIONAL LINGUISTICS &amp; NLP LAB · EXPERIMENTS 9 &amp; 10</p>
   <h1>Transformer-Based<br><span class="grad">Neural Machine Translation</span></h1>
   <p class="sub">Implementation of <em>Attention Is All You Need</em> (2017)</p>
   <div class="chips">
@@ -1060,9 +1059,7 @@ render(f"""
 # --------------------------------------------------------------------------
 section("about", "About Project", blue=True)
 render(f"""
-<div class="grid cols-3">
-  <div class="card prose"><div class="ph3">{icon("cap", 20)}Lab project</div>
-    <div class="meta">Computational Linguistics &amp; NLP Lab · Experiments 9 &amp; 10</div></div>
+<div class="grid cols-2">
   <div class="card prose"><div class="ph3">{icon("layers", 20)}Tech stack</div>
     <div class="tags"><span>PyTorch</span><span>SentencePiece</span><span>SacreBLEU</span><span>Streamlit</span></div></div>
   <div class="card prose"><div class="ph3">{icon("code", 20)}Source code</div>
